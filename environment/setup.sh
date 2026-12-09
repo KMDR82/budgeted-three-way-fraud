@@ -2,7 +2,7 @@
 # R1 setup on WSL2: environment, folders, data. Run once:  bash setup.sh
 set -euo pipefail
 BASE="$HOME/projects/fraud_r1"
-BACKUP="/mnt/g/Drive'ım/fraud_r1_backup"
+BACKUP="${FRAUD_BACKUP_DIR:-}"        # optional backup folder (e.g. a mounted cloud drive)
 
 # 1) conda environment + Jupyter kernel
 conda env create -f environment.yml || conda env update -f environment.yml
@@ -11,7 +11,7 @@ python -m ipykernel install --user --name fraud_r1 --display-name "Python (fraud
 
 # 2) folders
 mkdir -p "$BASE"/{dataset,fig,output,model,notebook,logs}
-[ -d "$BACKUP" ] || mkdir "$BACKUP" || echo "WARNING: backup folder could not be created: $BACKUP"
+if [ -n "$BACKUP" ]; then [ -d "$BACKUP" ] || mkdir "$BACKUP" || echo "WARNING: backup folder could not be created: $BACKUP"; fi
 
 # 3) data (needs ~/.kaggle/kaggle.json from your Kaggle account; IEEE-CIS competition rules already accepted)
 cd "$BASE/dataset"
