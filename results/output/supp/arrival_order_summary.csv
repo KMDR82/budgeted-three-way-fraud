@@ -1,0 +1,7 @@
+dataset,mode,P6,P6-joint,P7,median,min,max
+bs,online_capped,0.46,0.22,0.23,2.2,-2.78,37.17
+bs,period_adaptive,11.59,2.18,1.39,7.55,-1.5,16.18
+ieee,online_capped,0.46,0.41,0.09,7.61,1.84,12.68
+ieee,period_adaptive,1.43,1.49,0.71,5.68,-0.13,11.31
+ulb,online_capped,0.0,0.0,0.0,0.33,-3.02,15.19
+ulb,period_adaptive,0.26,0.0,0.0,2.26,-3.42,18.0

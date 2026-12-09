@@ -1,0 +1,16 @@
+{
+ "tag": "main",
+ "n_train": 413378,
+ "n_val": 88581,
+ "n_test": 88581,
+ "fraud_train": 14538,
+ "fraud_val": 3042,
+ "fraud_test": 3083,
+ "n_features": 431,
+ "n_categorical": 31,
+ "amount_is_feature": true,
+ "selector_best_iter": 259,
+ "selector_val_auprc": 0.610816437722368,
+ "gain_share_top150": 0.9210340512337588,
+ "seconds": 51
+}

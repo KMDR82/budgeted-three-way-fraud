@@ -1,62 +1,53 @@
 # Budget-constrained three-way decisions for fraud detection
 
-Code and results for the manuscript *"Budget-constrained three-way decisions for fraud detection: an empirical evaluation with calibrated scores"* by Ahmet Akkaya (under review).
+Code and results for the manuscript *"Budget-constrained three-way decisions for fraud detection: an empirical evaluation with calibrated scores"* by Ahmet Akkaya (Applied Soft Computing, under review, revised version R1).
 
-The study treats the choice between approving a transaction, sending it to an analyst for review and blocking it as a three-way decision whose boundary region (the reviews) is limited by analyst capacity. A budget-constrained three-way rule, the budgeted Bayes policy (P7), calibrates the scores of any classifier, accepts or rejects by amount-dependent expected cost and fills the boundary region with the transactions for which a review saves most in expectation. It is compared with six policies from the cost-sensitive, alert, reject-option and threshold-based three-way decision literature on three public datasets and four scoring models (XGBoost, LightGBM, CatBoost, FT-Transformer).
+The study treats the choice between approving a transaction, sending it to an analyst for review and blocking it as a three-way decision whose boundary region (the reviews) is limited by analyst capacity. The budgeted Bayes policy (P7) calibrates the scores of any classifier, accepts or rejects by amount-dependent expected cost and fills the boundary region with the transactions for which a review saves most in expectation. The rule itself is known from the triage literature; the study is an empirical comparison. P7 is compared with six policies from the cost-sensitive, alert, reject-option and threshold-based three-way decision literature (P1–P6) and with four competitors tuned to the same cost model (P1-c, P5-t, P6-t, P6-joint), on three public datasets, four scoring models (XGBoost, LightGBM, CatBoost, FT-Transformer) and five independent training runs per model, with the budget enforced offline, on arrival and per period.
 
 ## Repository structure
 
 | Path | Content |
 |---|---|
-| `notebook/fraud_triage_dss_full.ipynb` | Complete pipeline: raw data → models → calibration → decision policies → statistics → every table, figure and number in the manuscript (Steps 1–27) |
-| `results/output/` | All result files of the reported run (CSV), including `manuscript_numbers.csv`, the registry of every number quoted in the manuscript with its source file |
-| `results/output/tables/` | Tables written by the notebook (CSV and LaTeX) |
-| `figures/` | Manuscript Figures 1–7 (PDF, 600-dpi PNG) with the data of each figure (CSV) |
-| `figures/source/` | Data used by `tools/figure2_regions.py` |
-| `tools/` | Scripts that produce the manuscript versions of Figure 1, Figure 2 and Table 6 from the files above |
+| `notebook/fraud_triage_asc_r1.ipynb` | Complete pipeline of the revised manuscript: raw data → models (five runs) → calibration → decision policies → statistics → every table, figure and number (Steps 1–24) |
+| `environment/` | Conda environment, setup script (folders, data download), environment check, backup script and the exact package list of the run (`pip_freeze.txt`) |
+| `results/output/` | Result files written by the notebook (CSV/JSON), including `manuscript_numbers.csv`, the registry of every number quoted in the manuscript with its source file, the run-level policy costs and bootstrap results, and the model scores (`pred_*.npz`: predicted probabilities only, no features or labels) |
+| `results/output/supp/` | Result files of the additional analyses (supplementary material) |
+| `results/tables/` | Manuscript and supplementary tables (LaTeX) |
+| `figures/manuscript/` | Manuscript Figures 1–7 and supplementary Figures S1–S2 (PDF, PNG) |
+| `figures/notebook/` | Figures as written by the notebook, with the data of each figure (CSV) |
+| `tools/figure1_drawio.py` | Generates the editable diagram of Figure 1 (`figures/manuscript/Figure_1.drawio`) |
 | `data/README.md` | How to obtain the three datasets (they are not redistributed here) |
+| `archive/submitted_version/` | Notebook, results and figures of the originally submitted version (single run on Kaggle), kept for traceability |
 
 ## Reproducing the results
 
-1. Create a Kaggle notebook and import `notebook/fraud_triage_dss_full.ipynb`.
-2. Add the input data (see `data/README.md`): the IEEE-CIS Fraud Detection competition data and the ULB credit card fraud dataset. BankSim is downloaded by the notebook (Step 2), so the internet must be enabled.
-3. Settings: GPU T4 ×2, Internet on. Run **Save Version → Save & Run All** (about 3 hours).
-4. The notebook writes `/kaggle/working/paper_package.zip` with `fig/` and `output/`; its contents correspond to `results/` and `figures/` in this repository.
+The revision was run on a workstation with an NVIDIA RTX 4500 Ada GPU (24 GB), an Intel Core i9-14900K CPU and 128 GB of memory, under Ubuntu on WSL2.
 
-Gradient-boosted models are deterministic given the seed. FT-Transformer and CatBoost training on GPU is not bit-reproducible, so numbers that involve these two scorers can differ slightly between runs; the manuscript reports one complete run, whose files are in `results/`.
+1. Install Miniconda/Anaconda, place your Kaggle API token in `~/.kaggle/kaggle.json` (`chmod 600`) and accept the rules of the IEEE-CIS competition on Kaggle.
+2. Run `bash environment/setup.sh`. It creates the conda environment `fraud_r1` (Python 3.11), registers the Jupyter kernel, creates `~/projects/fraud_r1/{dataset,fig,output,model,notebook,logs}` and downloads the data.
+3. Optionally check the installation with `python environment/check_env.py`.
+4. Copy `notebook/fraud_triage_asc_r1.ipynb` to `~/projects/fraud_r1/notebook/`, open it with the `Python (fraud_r1)` kernel and run the steps in order. Step 1 holds all settings (paths, seeds 42–46, budgets, costs, grids). Steps that train models save their predictions and can be resumed. Step 1 also defines an optional backup to a Google Drive folder; change or remove the path `BACKUP` if you do not use it.
 
-The manuscript-formatted artefacts not produced directly by the notebook can be regenerated from the repository root:
-
-```bash
-python tools/figure1_drawio.py figures/Figure_1.drawio   # editable diagram; export to PDF in draw.io
-python tools/figure2_regions.py                          # figures/Figure_2.pdf/.png
-python tools/table6_robustness.py                        # results/table6_robustness.tex
-```
+XGBoost, CatBoost and the FT-Transformer are trained on the GPU, which is not bit-reproducible; the five runs per model quantify this variation together with that of the seeds.
 
 ## Manuscript items and their sources
 
-| Manuscript | Source |
+| Manuscript | Notebook output |
 |---|---|
-| Figure 1 | `tools/figure1_drawio.py` → `figures/Figure_1.drawio` (schematic) |
-| Figure 2 | `tools/figure2_regions.py` (data from notebook Step 19, `figures/source/Figure_2*.csv`) |
-| Figure 3 | notebook figure `Figure_3` (policy cost over the budget) |
-| Figure 4 | notebook figure `Figure_4` (cost decomposition) |
-| Figure 5 | notebook figure `Figure_6` (budget enforced on arrival) |
-| Figure 6 | notebook figure `Figure_7` (per-period capacity, analyst accuracy) |
-| Figure 7 | notebook figure `Figure_8` (cost scale) |
-| Table 1 | `results/output/tables/table1_datasets.csv` |
-| Table 2 | `results/output/tables/table2_detection.csv` |
-| Table 3 | `results/output/tables/table4_policy_costs.csv` |
-| Table 4 | `results/output/tables/table5b_block_holm.csv` |
-| Table 5 | `results/output/tables/table7_effect_sizes.csv` |
-| Table 6 | `tools/table6_robustness.py` (from `tuned_and_decomposition_wide.csv`, `cost_model_scenarios_wide.csv`, `prevalence_shift_summary.csv`) |
+| Table 3 (datasets) | `results/tables/main/table1_datasets.tex` |
+| Table 4 (detection) | Step 23 → `table2_detection.tex` |
+| Table 5 (policy costs) | Step 23 → `table3_policy_costs.tex` |
+| Table 6 (bootstrap verdicts) | Step 23 → `table4_bootstrap.tex` |
+| Table 7 (pooled reductions) | Step 23 → `table5_effects.tex` |
+| Table 8 (additional analyses) | Step 23 → `table6_robustness.tex` |
+| Tables S1–S9 | Step 23 → `results/tables/supplementary/` |
+| Figure 1 | `tools/figure1_drawio.py` (schematic, exported from draw.io) |
+| Figures 2–7 | Step 24 → `Figure_2` … `Figure_7` |
+| Figure S1 (ECE by amount quintile) | Step 24 → notebook file `Figure_S2` |
+| Figure S2 (cost grid) | Step 24 → notebook file `Figure_S1` |
 | Numbers in the text | `results/output/manuscript_numbers.csv` (key, value, source file) |
 
-The notebook also writes some tables and figures that are not part of the final manuscript (for example the transaction-level bootstrap table and the cost-ratio figure); their numbers are reported in the text where used.
-
-## Requirements
-
-Python 3 with the packages in `requirements.txt`. The reported run used the Kaggle Python GPU image of October 2026 (TensorFlow 2.20).
+Tables 1 and 2 of the manuscript (approaches, notation) are text tables. The headers of some LaTeX tables in `results/tables/` were shortened by hand to fit the page; their numbers are those written by the notebook.
 
 ## Citation
 

@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{95\% intervals of the pooled reduction of P7 (LightGBM, five runs) for three numbers of bootstrap blocks (seed 42; seeds 43 and 44 in the CSV file).}
+\label{tab:S3}
+\vspace{2pt}
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Mode & Competitor & 25 blocks & 50 blocks & 100 blocks \\
+\midrule
+BankSim & offline & P2 & [31.5, 38.9] & [30.8, 39.3] & [29.5, 39.4] \\
+BankSim & offline & P6 & [11.0, 24.2] & [9.1, 23.7] & [8.7, 23.7] \\
+BankSim & offline & P6-joint & [-0.6, 2.4] & [-0.7, 2.4] & [-0.7, 2.5] \\
+BankSim & online_capped & P2 & [30.8, 38.1] & [29.5, 38.5] & [28.7, 38.6] \\
+BankSim & online_capped & P6 & [13.4, 57.2] & [11.4, 56.4] & [11.0, 54.3] \\
+BankSim & online_capped & P6-joint & [0.0, 23.8] & [0.2, 26.3] & [0.0, 26.4] \\
+BankSim & period_adaptive & P2 & [27.6, 34.6] & [26.5, 35.2] & [25.9, 35.2] \\
+BankSim & period_adaptive & P6 & [27.6, 65.4] & [27.9, 63.1] & [27.5, 63.1] \\
+BankSim & period_adaptive & P6-joint & [4.1, 17.9] & [4.0, 21.0] & [4.3, 20.4] \\
+\addlinespace
+IEEE-CIS & offline & P2 & [22.2, 26.3] & [21.8, 26.2] & [21.8, 26.4] \\
+IEEE-CIS & offline & P6 & [0.0, 6.4] & [-0.1, 6.7] & [0.2, 6.4] \\
+IEEE-CIS & offline & P6-joint & [-0.1, 3.6] & [-0.1, 3.4] & [-0.0, 3.1] \\
+IEEE-CIS & online_capped & P2 & [20.7, 24.8] & [20.4, 24.9] & [20.3, 24.8] \\
+IEEE-CIS & online_capped & P6 & [1.4, 15.1] & [2.1, 14.3] & [3.0, 13.9] \\
+IEEE-CIS & online_capped & P6-joint & [2.2, 12.8] & [2.6, 11.7] & [2.6, 11.3] \\
+IEEE-CIS & period_adaptive & P2 & [20.2, 24.3] & [19.8, 24.3] & [19.8, 24.3] \\
+IEEE-CIS & period_adaptive & P6 & [3.4, 13.7] & [3.2, 12.9] & [3.3, 12.3] \\
+IEEE-CIS & period_adaptive & P6-joint & [2.2, 9.0] & [1.6, 8.4] & [1.7, 8.1] \\
+\addlinespace
+ULB & offline & P2 & [0.7, 18.0] & [1.0, 19.4] & [1.1, 21.9] \\
+ULB & offline & P6 & [13.4, 54.1] & [12.5, 56.0] & [12.9, 58.9] \\
+ULB & offline & P6-joint & [-1.9, 12.4] & [-2.2, 12.2] & [-2.2, 14.1] \\
+ULB & online_capped & P2 & [0.7, 18.3] & [1.1, 19.0] & [1.2, 21.1] \\
+ULB & online_capped & P6 & [8.4, 42.6] & [8.1, 45.6] & [7.9, 47.5] \\
+ULB & online_capped & P6-joint & [-0.4, 13.7] & [-0.7, 15.7] & [-1.0, 15.9] \\
+ULB & period_adaptive & P2 & [1.2, 20.1] & [1.5, 20.8] & [1.5, 23.1] \\
+ULB & period_adaptive & P6 & [11.7, 50.5] & [11.0, 54.6] & [10.8, 56.4] \\
+ULB & period_adaptive & P6-joint & [-0.3, 21.6] & [-0.7, 23.2] & [-0.6, 23.4] \\
+\bottomrule
+\end{tabular}
+\end{table}

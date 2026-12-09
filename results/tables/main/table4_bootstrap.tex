@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Moving-block bootstrap with the policies re-run on every resample (2,000 resamples of 50 blocks), Holm correction within each dataset and budget mode: number of runs (4 scorers $\times$ 5 runs) in which P7 is significantly cheaper / not significantly different / significantly more expensive than the competitor at the middle budget (family-wise level 0.05). Off.: offline; On.: window budget enforced on arrival with a hard cap; Per.: per-period capacity with the adaptive threshold.}
+\label{tab:boot}
+\vspace{2pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{IEEE-CIS} & \multicolumn{3}{c}{BankSim} & \multicolumn{3}{c}{ULB} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Competitor & Off. & On. & Per. & Off. & On. & Per. & Off. & On. & Per. \\
+\midrule
+P1 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 0/17/3 & 0/17/3 & 2/15/3 \\
+P2 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 20/0/0 & 1/19/0 & 1/19/0 & 1/19/0 \\
+P6 & 0/20/0 & 2/18/0 & 5/15/0 & 14/6/0 & 17/3/0 & 20/0/0 & 17/3/0 & 19/1/0 & 13/7/0 \\
+P6-t & 0/20/0 & 9/11/0 & 0/20/0 & 0/20/0 & 0/20/0 & 3/17/0 & 17/3/0 & 19/1/0 & 14/6/0 \\
+P6-joint & 0/20/0 & 8/12/0 & 0/20/0 & 0/20/0 & 0/20/0 & 1/19/0 & 0/20/0 & 1/19/0 & 0/20/0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+{
+ "tag": "ieee_W1",
+ "n_train": 236216,
+ "n_val": 88581,
+ "n_test": 88581,
+ "fraud_train": 7558,
+ "fraud_val": 3443,
+ "fraud_test": 3537,
+ "n_features": 431,
+ "n_categorical": 31,
+ "amount_is_feature": true,
+ "selector_best_iter": 157,
+ "selector_val_auprc": 0.6254842934302024,
+ "gain_share_top150": 0.9286718572551087,
+ "seconds": 43
+}

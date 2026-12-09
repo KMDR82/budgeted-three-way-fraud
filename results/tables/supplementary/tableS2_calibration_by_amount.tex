@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{ECE by test amount quintile (Q1 smallest), mean over scorers and runs.}
+\label{tab:S2}
+\vspace{2pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Calibrator & ECE, amount Q1 & ECE, amount Q2 & ECE, amount Q3 & ECE, amount Q4 & ECE, amount Q5 \\
+\midrule
+BankSim & isotonic & 0.0005 & 0.0005 & 0.0004 & 0.0008 & 0.0022 \\
+BankSim & raw & 0.0057 & 0.0060 & 0.0064 & 0.0073 & 0.0312 \\
+\addlinespace
+IEEE-CIS & isotonic & 0.0116 & 0.0035 & 0.0060 & 0.0052 & 0.0093 \\
+IEEE-CIS & raw & 0.0657 & 0.0602 & 0.0677 & 0.0653 & 0.0869 \\
+\addlinespace
+ULB & isotonic & 0.0007 & 0.0004 & 0.0001 & 0.0001 & 0.0004 \\
+ULB & raw & 0.0134 & 0.0117 & 0.0127 & 0.0123 & 0.0145 \\
+\bottomrule
+\end{tabular}
+\end{table}

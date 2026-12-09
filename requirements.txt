@@ -1,11 +1,14 @@
-# Packages used by the notebook and the tools. The reported run used the Kaggle Python GPU image
-# (October 2026); TensorFlow 2.20 was used for the FT-Transformer.
-numpy
-pandas
-scipy
-scikit-learn
-xgboost
-lightgbm
-catboost
-tensorflow==2.20.*
+# Versions of the revision run (Python 3.11.18, WSL2 Ubuntu, NVIDIA RTX 4500 Ada).
+# The complete list of installed packages is in environment/pip_freeze.txt.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+lightgbm==4.7.0
+catboost==1.2.10
+tensorflow[and-cuda]==2.20.0
 matplotlib
+joblib
+pyarrow
+kaggle

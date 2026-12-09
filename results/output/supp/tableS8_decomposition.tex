@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Decomposition with the same block rule and the same number of reviews: cost reduction (\%) of the choice made by P7, mean over runs.}
+\label{tab:S8}
+\vspace{2pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Scorer & Gain vs $p a$ (Bayes) & Gain vs $p a$ ($\theta\_H$) & Gain vs $p$ (Bayes) & Bayes vs $\theta\_H$ block & Stop vs fill & Reviews of P7 \\
+\midrule
+BankSim & CatBoost & 43.1 & -60.5 & 43.6 & 24.3 & 0.0 & 400 \\
+ & FT-Transformer & 34.9 & -6.7 & 35.3 & 6.4 & 0.0 & 400 \\
+ & LightGBM & 44.6 & -6.4 & 45.3 & 5.8 & 0.0 & 400 \\
+ & XGBoost & 45.8 & -2.4 & 46.6 & 3.4 & 0.0 & 400 \\
+\addlinespace
+IEEE-CIS & CatBoost & 6.8 & -8.6 & 19.2 & 8.8 & 0.0 & 2,000 \\
+ & FT-Transformer & 5.7 & -12.4 & 18.5 & 12.0 & 0.0 & 2,000 \\
+ & LightGBM & 10.0 & -12.8 & 22.3 & 12.5 & 0.0 & 2,000 \\
+ & XGBoost & 7.1 & -2.9 & 18.2 & 3.4 & 0.0 & 2,000 \\
+\addlinespace
+ULB & CatBoost & 2.4 & 0.0 & 11.1 & 1.0 & 21.3 & 18 \\
+ & FT-Transformer & 0.6 & -33.5 & 6.3 & 21.5 & 22.5 & 14 \\
+ & LightGBM & -0.7 & -73.6 & 8.6 & 39.6 & 22.4 & 18 \\
+ & XGBoost & 5.1 & 0.0 & 30.2 & 1.2 & 16.9 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}

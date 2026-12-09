@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Detection performance on the test windows: AUPRC mean (standard deviation) over five independent runs and mean AUROC. Logistic regression is deterministic (one run); the ensemble averages the five FT-Transformer runs.}
+\label{tab:detection}
+\vspace{2pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{IEEE-CIS} & \multicolumn{2}{c}{ULB} & \multicolumn{2}{c}{BankSim} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & AUPRC & AUROC & AUPRC & AUROC & AUPRC & AUROC \\
+\midrule
+Logistic regression & 0.317 & 0.843 & 0.737 & 0.977 & 0.779 & 0.993 \\
+MLP & 0.385 (0.013) & 0.813 & 0.771 (0.010) & 0.966 & 0.827 (0.002) & 0.995 \\
+Random forest & 0.486 (0.001) & 0.878 & 0.769 (0.004) & 0.942 & 0.906 (0.002) & 0.998 \\
+XGBoost & 0.509 (0.003) & 0.877 & 0.766 (0.007) & 0.981 & 0.923 (0.001) & 0.999 \\
+LightGBM & 0.535 (0.001) & 0.898 & 0.665 (0.052) & 0.878 & 0.918 (0.002) & 0.999 \\
+CatBoost & 0.515 (0.007) & 0.893 & 0.754 (0.002) & 0.983 & 0.916 (0.002) & 0.998 \\
+FT-Transformer & 0.452 (0.015) & 0.854 & 0.736 (0.012) & 0.978 & 0.842 (0.003) & 0.995 \\
+FT-Transformer, ensemble & 0.482 & 0.875 & 0.753 & 0.984 & 0.845 & 0.996 \\
+\bottomrule
+\end{tabular}
+\end{table}

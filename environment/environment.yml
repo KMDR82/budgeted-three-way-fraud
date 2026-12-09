@@ -1,0 +1,22 @@
+# Conda environment for the R1 revision runs (WSL2 Ubuntu, RTX 4500 Ada)
+name: fraud_r1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas=2.3   # pandas 3 changes copy and string semantics; the pipeline was written for 2.x
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - pyarrow
+  - ipykernel
+  - jupyterlab
+  - tqdm
+  - pip:
+      - "tensorflow[and-cuda]==2.20.*"
+      - xgboost
+      - lightgbm
+      - catboost
+      - kaggle

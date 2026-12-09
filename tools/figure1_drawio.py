@@ -54,7 +54,7 @@ yA, hA = 44, 104
 v1 = box(26, yA, 160, hA, T("Validation window", BLUE, "labelled transactions<br>preceding <i>W</i>"), st(BLUE))
 v2 = box(214, yA, 170, hA, T("Fit calibrator <i>g</i>", ORNG, "isotonic (main)<br>or Platt"), st(ORNG))
 v3 = box(412, yA, 180, hA, T("Validation gains", RED, "&Delta;<sub><i>j</i></sub> by Eq. (5),<br>keep &Delta;<sub><i>j</i></sub> &gt; 0"), st(RED))
-v5 = box(620, yA, 175, 66, T("Operational inputs", GRAY, f"{Cr}, {Cb}, <i>K</i> or <i>k</i>, <i>q</i>"), st(GRAY))
+v5 = box(620, yA, 175, 66, T("Operational inputs", GRAY, f"{Cr}, {Cb}, <i>K</i> or <i>k</i><sub><i>t</i></sub>, <i>q</i>, <i>r</i><sub>fp</sub>"), st(GRAY))
 v4 = box(823, yA, 211, hA, T("Review threshold &tau;", RED, "<i>K</i><sub>val</sub>-th largest &Delta;<sub><i>j</i></sub><br>per period: static or<br>adaptive (Eq. 9)"), st(RED))
 edge(v1, v2, FLOW); edge(v2, v3, FLOW)
 edge(v3, v4, FLOW + ORTH + "exitX=1;exitY=0.85;entryX=0;entryY=0.85;")
@@ -68,9 +68,9 @@ tx = box(26, yb + 25, 96, 100, T("Input", BLUE, f"{X}<br>{a}"), st(BLUE))
 sc = box(146, yb + 15, 132, 120, T("1&nbsp; Scoring", PURP, f"<i>s</i>({X})<br>any classifier"), st(PURP))
 ca = box(302, yb + 15, 140, 120, T("2&nbsp; Calibration", ORNG, f"{p} = <i>g</i>(<i>s</i>({X}))"), st(ORNG))
 ec = box(466, yb, 196, hb, T("3&nbsp; Expected cost", YELL,
-     f"<div style='text-align:left;padding-left:6px'>A:&nbsp; {p}{a}<br>B:&nbsp; (1 &minus; {p}){Cb}<br>R:&nbsp; {Cr} + (1 &minus; <i>q</i>){p}{a}</div>"), st(YELL))
+     f"<div style='text-align:left;padding-left:6px'>A:&nbsp; {p}{a}<br>B:&nbsp; (1 &minus; {p}){Cb}<br>R:&nbsp; {Cr} + (1 &minus; <i>q</i>){p}{a}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <i>r</i><sub>fp</sub>(1 &minus; {p}){Cb}</div>"), st(YELL))
 se = box(686, yb - 10, 222, hb + 20, T("4&nbsp; Budgeted selection", RED,
-     f"<div style='text-align:left;padding-left:4px'>{D} = <i>m</i><sub><i>i</i></sub> &minus; {Cr} &minus; (1 &minus; <i>q</i>){p}{a}<br>"
+     f"<div style='text-align:left;padding-left:4px'>{D} = <i>m</i><sub><i>i</i></sub> &minus; {Cr} &minus; (1 &minus; <i>q</i>){p}{a}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&minus; <i>r</i><sub>fp</sub>(1 &minus; {p}){Cb}<br>"
      f"<i>m</i><sub><i>i</i></sub> = min{{{p}{a}, (1 &minus; {p}){Cb}}}<br>R if {D} &gt; 0, {D} &ge; &tau;, <i>u</i> &lt; <i>K</i></div>"),
      st(RED, "strokeWidth=2.5;"))
 oR = box(932, yb - 10, 102, 50, "<b>REVIEW</b><br><span style='font-size:13px'>to analyst</span>", st(O_R, "strokeWidth=2;"))
@@ -88,16 +88,16 @@ edge(oR, v4, DASH + "exitX=0.5;exitY=0;entryX=0.758;entryY=1;")
 
 # ---------------- C: enforcement modes and guarantee
 yC = 446
-box(10, yC, W - 20, 112, "C&nbsp; Budget enforcement modes and optimality", LANE)
-yc, hc, wc = yC + 36, 66, 238
+box(10, yC, W - 20, 130, "C&nbsp; Budget enforcement modes and optimality", LANE)
+yc, hc, wc = yC + 36, 84, 238
 box(26, yc, wc, hc, "<b>Offline</b><br>top-<i>K</i> gains in hindsight", st(GRAY))
 box(26 + (wc + 14), yc, wc, hc, "<b>Online, capped</b><br>&tau; on arrival, cap <i>K</i>", st(GRAY))
-box(26 + 2 * (wc + 14), yc, wc, hc, "<b>Per period</b><br>cap <i>k</i> = <i>K</i>/<i>P</i>, static or adaptive &tau;", st(GRAY))
+box(26 + 2 * (wc + 14), yc, wc, hc, "<b>Per period</b><br>caps <i>k<sub>t</sub></i>, &Sigma;<i>k<sub>t</sub></i> = <i>K</i><br>static or adaptive &tau;", st(GRAY))
 box(26 + 3 * (wc + 14), yc, W - 26 - 26 - 3 * (wc + 14), hc,
-    "<b>Proposition 1</b><br><span style='font-size:14px'>top-<i>K</i> by &Delta; minimises expected cost<br>(calibrated <i>p</i>, known <i>q</i>)</span>", st(RED, "fillColor=#FFFFFF;"))
+    "<b>Proposition 1</b><br><span style='font-size:14px'>offline top-<i>K</i> by &Delta; minimises<br>expected cost (<i>p</i> calibrated<br>given amount, known <i>q</i>)</span>", st(RED, "fillColor=#FFFFFF;"))
 
 xml = ('<mxfile host="drawio"><diagram id="fig1" name="Figure 1">'
-       f'<mxGraphModel dx="{W}" dy="570" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="{W}" pageHeight="570" math="0" shadow="0">'
+       f'<mxGraphModel dx="{W}" dy="590" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="{W}" pageHeight="590" math="0" shadow="0">'
        '<root><mxCell id="0"/><mxCell id="1" parent="0"/>' + "".join(cells) + '</root></mxGraphModel></diagram></mxfile>')
 open(OUT, "w", encoding="utf-8").write(xml)
 print("written", OUT, len(cells), "cells")

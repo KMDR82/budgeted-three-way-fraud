@@ -1,0 +1,13 @@
+dataset,scenario,P7_vs_best_pct,P7_vs_P6joint_pct,P7q_vs_P7_pct
+bs,amount_dependent_Cblk,-2.11,21.95,
+bs,amount_dependent_q,-0.0,0.28,8.89
+bs,recovery_0.5,2.59,3.1,
+bs,recovery_0.75,0.96,0.96,
+ieee,amount_dependent_Cblk,2.77,4.36,
+ieee,amount_dependent_q,3.12,3.12,4.12
+ieee,recovery_0.5,0.88,5.17,
+ieee,recovery_0.75,1.78,2.4,
+ulb,amount_dependent_Cblk,-4.07,0.08,
+ulb,amount_dependent_q,-2.66,0.78,-1.42
+ulb,recovery_0.5,1.24,2.35,
+ulb,recovery_0.75,0.01,0.66,
