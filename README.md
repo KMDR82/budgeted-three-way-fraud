@@ -26,7 +26,7 @@ The revision was run on a workstation with an NVIDIA RTX 4500 Ada GPU (24 GB), a
 1. Install Miniconda/Anaconda, place your Kaggle API token in `~/.kaggle/kaggle.json` (`chmod 600`) and accept the rules of the IEEE-CIS competition on Kaggle.
 2. Run `bash environment/setup.sh`. It creates the conda environment `fraud_r1` (Python 3.11), registers the Jupyter kernel, creates `~/projects/fraud_r1/{dataset,fig,output,model,notebook,logs}` and downloads the data.
 3. Optionally check the installation with `python environment/check_env.py`.
-4. Copy `notebook/fraud_triage_asc_r1.ipynb` to `~/projects/fraud_r1/notebook/`, open it with the `Python (fraud_r1)` kernel and run the steps in order. Step 1 holds all settings (paths, seeds 42–46, budgets, costs, grids). Steps that train models save their predictions and can be resumed. Step 1 also defines an optional backup to a Google Drive folder; change or remove the path `BACKUP` if you do not use it.
+4. Copy `notebook/fraud_triage_asc_r1.ipynb` to `~/projects/fraud_r1/notebook/`, open it with the `Python (fraud_r1)` kernel and run the steps in order. Step 1 holds all settings (paths, seeds 42–46, budgets, costs, grids). Steps that train models save their predictions and can be resumed. Step 1 also defines an optional backup of the results; to enable it, set the environment variable `FRAUD_BACKUP_DIR` to an existing folder (for example `export FRAUD_BACKUP_DIR=/path/to/backup`).
 
 XGBoost, CatBoost and the FT-Transformer are trained on the GPU, which is not bit-reproducible; the five runs per model quantify this variation together with that of the seeds.
 
